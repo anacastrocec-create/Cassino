@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cassino</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div class="tela ativa" id="login">
+        <h1>Cassino</h1>
+        <input type="text" id="nome" placeholder="Digite seu nome">
+        <br><br>
+        <button onclick="entrar()">Confirmar</button>
+    </div>
+
+    <!-- TELA DO CASSINO -->
+    <div class="tela" id="cassino">
+        <div class="Cassino">
+            <h1>Cassino</h1>
+            <div class="slots">
+                <div class="slot" id="slot1">❓</div>
+                <div class="slot" id="slot2">❓</div>
+                <div class="slot" id="slot3">❓</div>
+            </div>
+            <button onclick="girar()">Girar</button>
+            <div class="resultado" id="resultado"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DAVI -->
+    <div class="modal" id="modalDavi">
+        <div class="modal-conteudo">
+            <p>Oii Davi, lindo. Boa sorte</p>
+            <button onclick="fecharModal()">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        const simbolos = ["🍒", "7️⃣", "⭐️", "💎", "🔔"];
+
+        function entrar() {
+            const nome = document.getElementById("nome").value.trim().toLowerCase();
+
+            if (nome === "") {
+                alert("Digite seu nome!");
+                return;
+            }
+
+            document.getElementById("login").classList.remove("ativa");
+
+            if (nome === "davi") {
+                document.getElementById("modalDavi").style.display = "flex";
+            } else {
+                document.getElementById("cassino").classList.add("ativa");
+            }
+        }
+
+        function fecharModal() {
+            document.getElementById("modalDavi").style.display = "none";
+            document.getElementById("cassino").classList.add("ativa");
+        }
+
+        function girar() {
+            const s1 = simbolos[Math.floor(Math.random() * simbolos.length)];
+            const s2 = simbolos[Math.floor(Math.random() * simbolos.length)];
+            const s3 = simbolos[Math.floor(Math.random() * simbolos.length)];
+
+            document.getElementById('slot1').textContent = s1;
+            document.getElementById('slot2').textContent = s2;
+            document.getElementById('slot3').textContent = s3;
+
+            if (s1 === s2 && s2 === s3) {
+                document.getElementById('resultado').textContent = "Você ganhou😜";
+            } else {
+                document.getElementById('resultado').textContent = "Tente novamente🙄";
+            }
+        }
+    </script>
+</body>
+</html>
